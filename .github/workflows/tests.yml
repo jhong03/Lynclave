@@ -1,0 +1,59 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: lynclave
+          POSTGRES_PASSWORD: lynclave_test
+          POSTGRES_DB: lynclave_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lynclave -d lynclave_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      DB_CONNECTION: pgsql
+      DB_DATABASE: lynclave_test
+      DB_HOST: 127.0.0.1
+      DB_USERNAME: lynclave
+      DB_PASSWORD: lynclave_test
+      SERVICE_MODE: standard
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql, intl
+          tools: composer:v2
+          coverage: none
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+          cache: npm
+      - run: composer install --no-interaction --prefer-dist
+      - run: cp .env.example .env && php artisan key:generate
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm run types:check
+      - run: vendor/bin/phpunit
+      - run: vendor/bin/pint --test
+      - run: vendor/bin/phpstan analyse --no-progress --memory-limit=512M
+

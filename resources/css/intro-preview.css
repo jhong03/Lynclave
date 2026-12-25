@@ -1,0 +1,128 @@
+/* This stylesheet is inlined only for the local motion review. */
+#motion-review {
+    position: fixed;
+    z-index: 200;
+    bottom: max(1.1rem, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(calc(100% - 1.5rem), 50rem);
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.5rem;
+    color-scheme: dark;
+    color: #d0ebff;
+    background: #071525f5;
+    border: 1px solid #406078;
+    box-shadow: 0 10px 36px #0006;
+    border-radius: 1rem;
+    font:
+        550 0.84rem/1.25 "Inter Variable",
+        system-ui,
+        sans-serif;
+}
+#motion-review :is(.motion-options, .motion-transport) {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+#motion-review .motion-transport {
+    flex: 1;
+    min-width: 0;
+    border-left: 1px solid #2e4961;
+    padding-left: 0.6rem;
+}
+#motion-review :is(button, a) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    color: inherit;
+    font: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    min-height: 2.6rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: 0.65rem;
+    background: transparent;
+    border: 1px solid transparent;
+    text-decoration: none;
+}
+#motion-review b {
+    color: #79e7ff;
+}
+#motion-review a {
+    font-size: 1.45rem;
+    width: 2rem;
+}
+#motion-review [data-replay] {
+    background: #173146;
+}
+#motion-review :is(button, a):hover {
+    background: #16354c;
+}
+#motion-review button[aria-pressed="true"] {
+    background: #86eaff;
+    color: #071b2e;
+}
+#motion-review button[aria-pressed="true"] b {
+    color: inherit;
+}
+#motion-review :focus-visible {
+    outline: 2px solid #73ddff;
+    outline-offset: 1px;
+}
+#motion-review input {
+    flex: 1;
+    min-width: 2rem;
+    width: 100%;
+    margin: 0 0.35rem;
+    accent-color: #73ddff;
+    cursor: ew-resize;
+}
+#motion-review :disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+@media (max-width: 760px) {
+    #motion-review {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.25rem;
+        padding: 0.35rem;
+        max-width: 27rem;
+        bottom: max(0.6rem, env(safe-area-inset-bottom));
+    }
+    #motion-review .motion-options {
+        grid-area: 1/1/2/3;
+        gap: 0.12rem;
+    }
+    #motion-review .motion-options button {
+        flex: 1;
+        gap: 0.27rem;
+        padding-inline: 0.1rem;
+    }
+    #motion-review .motion-transport {
+        padding: 0;
+        border: 0;
+    }
+    #motion-review :is(button, a) {
+        font-size: 0.78rem;
+        padding-inline: 0.5rem;
+    }
+    #motion-review a {
+        font-size: 1.35rem;
+    }
+}
+html:has(#motion-review) {
+    scrollbar-gutter: stable;
+}
+html.motion-busy:has(#motion-review) {
+    overflow: hidden;
+}
+
+@media (max-width: 370px) {
+    #motion-review[data-header] .motion-options button {
+        font-size: 0.71rem;
+    }
+}

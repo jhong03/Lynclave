@@ -1,0 +1,149 @@
+﻿<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#040b15" />
+        <title>Cursor studies · Lynclave</title>
+        <link rel="icon" href="../../public/brand/lynclave-lynx-icon.png" />
+        <link rel="stylesheet" href="circuit-options.css" />
+        <script
+            defer
+            src="../../resources/js/service/circuit-field.js"
+        ></script>
+        <script defer src="circuit-options.js"></script>
+    </head>
+    <body>
+        <lynclave-circuit
+            id="field"
+            preview
+            aria-hidden="true"
+        ></lynclave-circuit>
+        <header>
+            <div class="brand">
+                <img
+                    src="../../public/brand/lynclave-lynx.webp"
+                    alt=""
+                />Lynclave
+            </div>
+            <div class="tools">
+                <button
+                    id="tune"
+                    aria-controls="settings"
+                    aria-expanded="false"
+                >
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 7h5m4 0h9M3 17h9m4 0h5" />
+                        <circle cx="10" cy="7" r="2.3" />
+                        <circle cx="14" cy="17" r="2.3" /></svg
+                    >Tune effect
+                </button>
+                <button
+                    id="focus"
+                    aria-label="Hide controls"
+                    title="Hide controls (H)"
+                >
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+                    </svg>
+                </button>
+            </div>
+            <section id="settings" aria-label="Effect settings" hidden>
+                <div class="row">
+                    <strong>Effect settings</strong
+                    ><button id="reset">Reset</button>
+                </div>
+                <label
+                    >Glow radius<output for="radius"></output
+                    ><input
+                        type="range"
+                        min="100"
+                        max="550"
+                        step="10"
+                        id="radius"
+                /></label>
+                <label
+                    >Brightness<output for="power"></output
+                    ><input type="range" min="20" max="150" step="5" id="power"
+                /></label>
+                <label
+                    >Follow delay<output for="delay"></output
+                    ><input type="range" min="0" max="260" step="10" id="delay"
+                /></label>
+                <label
+                    >Afterglow<output for="trail"></output
+                    ><input
+                        type="range"
+                        min="0"
+                        max="1500"
+                        step="50"
+                        id="trail"
+                /></label>
+                <p id="reduced" hidden>
+                    Reduced motion is on. The glow follows directly, without
+                    trails or travelling pulses.
+                </p>
+            </section>
+        </header>
+        <main aria-live="polite" aria-atomic="true">
+            <div class="eyebrow">
+                <span></span>Cursor study <b id="number">01 / 03</b>
+            </div>
+            <h1>Stealth Circuit</h1>
+            <p id="description">
+                Fine copper traces light up beneath your cursor and fade gently
+                in its wake.
+            </p>
+        </main>
+        <footer>
+            <nav aria-label="Choose a cursor effect">
+                <button data-mode="a" aria-pressed="true" aria-keyshortcuts="1">
+                    <svg viewBox="0 0 28 28">
+                        <path
+                            d="M2 7h7l7 7h10M2 13h6l6 6h6M2 19h4l4 4M16 5l4 4h6"
+                        />
+                        <circle cx="22" cy="19" r="1.8" />
+                        <circle cx="11" cy="24" r="1.5" />
+                    </svg>
+                    <span><b>A</b>Stealth Circuit</span>
+                </button>
+                <button
+                    data-mode="b"
+                    aria-pressed="false"
+                    aria-keyshortcuts="2"
+                >
+                    <svg viewBox="0 0 28 28">
+                        <path d="M6 7l6 12 10-9L6 7l-2 13 8-1 10 4V10" />
+                        <g>
+                            <circle cx="6" cy="7" r="2.6" />
+                            <circle cx="22" cy="10" r="2.5" />
+                            <circle cx="12" cy="19" r="3" />
+                            <circle cx="22" cy="23" r="2" />
+                            <circle cx="4" cy="20" r="1.7" />
+                        </g>
+                    </svg>
+                    <span><b>B</b>Reactive Network</span>
+                </button>
+                <button
+                    data-mode="c"
+                    aria-pressed="false"
+                    aria-keyshortcuts="3"
+                >
+                    <svg viewBox="0 0 28 28">
+                        <path
+                            d="M13 3L4 8v12l10 5 9-5v-4m-4-3 5-5m-10 6V7m0 7 1 6M3 8l11 6-10 6"
+                        />
+                        <circle cx="14" cy="14" r="3" />
+                        <circle cx="24" cy="7" r="2.6" />
+                        <circle cx="14" cy="4" r="2" />
+                    </svg>
+                    <span><b>C</b>Hybrid Intelligence</span>
+                </button>
+            </nav>
+            <div class="hint">
+                <svg viewBox="0 0 24 24"><path d="M5 3l15 10-7 1-3 7Z" /></svg
+                ><span id="hint">Move to reveal · Click to pulse</span>
+            </div>
+        </footer>
+    </body>
+</html>

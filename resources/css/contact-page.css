@@ -1,0 +1,186 @@
+.project-contact {
+    font-size: var(--showcase-body);
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    align-items: start;
+    gap: clamp(2rem, 6vw, 6rem);
+    padding-block: clamp(2rem, 6vw, 5rem);
+    overflow-wrap: anywhere;
+}
+.project-intro {
+    padding-block: clamp(0rem, 3vw, 2rem);
+    text-shadow: 0 2px 8px var(--paper);
+}
+.project-intro > span,
+.project-intro a {
+    display: inline-flex;
+    gap: 0.55rem;
+    align-items: center;
+    font-weight: 650;
+    color: var(--showcase-strong);
+}
+.project-intro a {
+    min-height: 2.75rem;
+    margin-top: 0.35rem;
+}
+.project-intro a:hover {
+    text-decoration: underline;
+}
+.project-intro h1 {
+    font-size: clamp(2.55rem, 5.3vw, 4.75rem);
+    text-wrap: balance;
+    margin: 1rem 0;
+}
+.project-contact p {
+    color: var(--showcase-muted);
+    line-height: 1.65;
+}
+.project-intro > p {
+    font-size: clamp(1rem, 1.2vw, 1.35rem);
+    max-width: 41ch;
+}
+.project-call {
+    border-top: 1px solid var(--showcase-border);
+    margin-top: 2rem;
+    padding-top: 1.4rem;
+    display: flex;
+    gap: 1rem;
+}
+.project-call > svg {
+    flex: none;
+    color: var(--showcase-accent);
+    margin-top: 0.2rem;
+}
+.project-contact h2 {
+    font-weight: 650;
+    font-size: 1.1rem;
+    letter-spacing: -0.025em;
+}
+.project-call p {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+}
+.project-editor,
+.project-editor form,
+.project-editor label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.05rem;
+}
+.project-editor {
+    position: relative;
+    padding: clamp(1rem, 3vw, 2.2rem);
+    background:
+        linear-gradient(
+            150deg,
+            color-mix(in srgb, var(--showcase-accent) 7%, transparent),
+            transparent 65%
+        ),
+        var(--panel);
+    border: 1px solid var(--showcase-border);
+    border-radius: 1rem;
+    box-shadow: 0 20px 52px #03121c12;
+}
+.project-editor::before {
+    content: "";
+    position: absolute;
+    inset: -1px 15% auto;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--showcase-accent),
+        transparent
+    );
+}
+.project-editor h2 {
+    font-size: 1.35rem;
+    scroll-margin-top: 7rem;
+}
+.project-editor p {
+    font-size: 0.86rem;
+}
+.project-editor label {
+    font-size: 0.92rem;
+    font-weight: 580;
+    gap: 0.45rem;
+}
+.project-editor :is(input:not([type="checkbox"]), select, textarea) {
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--showcase-border);
+    border-radius: 0.5rem;
+    width: 100%;
+    min-width: 0;
+    line-height: 1.5;
+    font-size: 1rem;
+    font-weight: 400;
+    padding: 0.68rem 0.8rem;
+}
+.project-editor textarea {
+    resize: vertical;
+    min-height: 6rem;
+}
+.project-editor :is(input, textarea)::placeholder {
+    color: var(--showcase-muted);
+}
+.project-editor .project-check {
+    display: flex;
+    align-items: flex-start;
+    cursor: pointer;
+    gap: 0.65rem;
+}
+.project-check input {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: none;
+    margin-top: 0.16rem;
+    accent-color: var(--showcase-accent);
+}
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+.project-actions :is(a, button) {
+    padding: 0.7rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.55rem;
+    border: 1px solid var(--showcase-border);
+    font-weight: 620;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+.project-actions :first-child:is(a, button) {
+    background: var(--showcase-strong);
+    color: var(--panel);
+}
+.project-actions :is(a, button):hover {
+    border-color: var(--showcase-accent);
+    box-shadow: 0 0 0 3px
+        color-mix(in srgb, var(--showcase-accent) 15%, transparent);
+}
+@media (max-width: 800px) {
+    .project-contact {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+    .project-intro {
+        padding-block: 0;
+    }
+    .project-call {
+        margin-top: 1.35rem;
+        padding-top: 1.2rem;
+    }
+}
+@media (max-width: 480px) {
+    .project-actions > * {
+        width: 100%;
+    }
+}

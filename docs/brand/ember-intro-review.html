@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lynclave Ember intro review</title>
+<link rel="stylesheet" href="../../public/brand/lynclave.css">
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #e7f3fc; background: #0b131c; font: 16px/1.5 system-ui, sans-serif; }
+    main { width: min(1100px, 100% - 2rem); margin: 2rem auto; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(1.7rem, 5vw, 2.65rem); }
+    p { color: #b3c6d5; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); }
+    article { background: #111e2a; border: 1px solid #304657; border-radius: 14px; overflow: hidden; }
+    .stage { position: relative; height: 245px; display: grid; place-items: center; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 50% 48%, #172e41, #09131e 75%); }
+    .lockup { position: relative; display: grid; place-items: center; font-size: 25px; font-weight: 700; letter-spacing: -.045em; }
+    .mark { position: relative; width: 148px; }
+    .mark img { position: relative; width: 100%; height: auto; z-index: 1; }
+    .meta { padding: 1rem; }
+    h2 { font-size: 1.12rem; }
+    .meta p { margin: .2rem 0 .8rem; }
+    button { font: inherit; color: #e7f9ff; background: #193648; padding: .55rem .8rem; border: 1px solid #4e788a; border-radius: 7px; cursor: pointer; }
+    button:focus-visible { outline: 2px solid #94ecff; outline-offset: 3px; }
+    .flame { position: absolute; left: 87%; top: 59%; width: 31%; height: 17%; transform-origin: center; opacity: .7; }
+    .ribbon, .halo, .sparks { position: absolute; display: block; }
+    .halo { inset: -20% 0; border-radius: 50%; background: var(--glow); filter: blur(8px); opacity: .55; }
+    .flame-shape { position:absolute; inset:0; width:100%; height:100%; }
+    .flame-outer { fill:var(--tail); }
+    .flame-inner { fill:var(--core); }
+    .flame-hot { fill:#d0faff; }
+    .soft { --glow: #1575ef; --core: #55c1ff; --tail: #2867e6; }
+    .soft .flame { width: 25%; height: 13%; }
+    .split { --glow: #218bfa; --core: #74e8ff; --tail: #3b74ff; }
+    .split .flame { width: 35%; height: 18%; }
+    .split .flame { top: 58%; }
+    .spark { --glow: #168efe; --core: #84eaff; --tail: #4085ff; }
+    .spark .flame { width: 30%; height: 16%; }
+    .sparks { display: none; inset: 0; }
+    .spark .sparks { display: block; }
+    .sparks i { position: absolute; left: 80%; top: 22%; width: 3px; aspect-ratio: 1; background: #baf6ff; border-radius: 50%; box-shadow: 0 0 6px #56b4ff; opacity: 0; }
+    .sparks i:nth-child(2) { left: 69%; top: 67%; }
+    .sparks i:nth-child(3) { left: 91%; top: 39%; width: 2px; }
+    .playing .flame { animation: ember-pulse 1.65s .55s ease-in-out 2; }
+    .playing .sparks i { animation: ember-twinkle 1.65s .55s ease-in-out 2; }
+    .playing .lockup { animation: reveal 4.2s ease both; }
+    .current .lynclave-breath { animation: none; }
+    .current.playing .lynclave-breath { animation: lynclave-exhale 1580ms 340ms cubic-bezier(.22,.5,.35,1) both; }
+    .current.playing .lynclave-breath-inner { animation-delay: 460ms; animation-duration: 1280ms; }
+    .current.playing .lockup { animation: lynclave-intro-exit 2600ms ease-out both; }
+    @keyframes ember-pulse {
+        0%, 100% { opacity: .7; filter: brightness(1); }
+        50% { opacity: 1; filter: brightness(1.28) drop-shadow(0 0 5px var(--glow)); }
+    }
+    @keyframes ember-twinkle {
+        0%, 100% { opacity: .3; }
+        50% { opacity: .85; }
+    }
+    @keyframes reveal {
+        0% { opacity: 0; transform: translateY(4px); }
+        13%, 79% { opacity: 1; transform: translateY(0); }
+        100% { opacity: 0; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .playing .lockup { animation: none; }
+        .playing .flame { animation: none; opacity: .9; }
+        .current.playing .lynclave-breath { animation: none; opacity: .8; }
+    }
+</style>
+</head>
+<body>
+<main>
+    <div class="toolbar">
+        <div><h1>Angular Lynx intro</h1><p>Compare three stationary Ember pulses with the current intro.</p></div>
+        <button type="button" id="replay-all">Replay all</button>
+    </div>
+    <div class="grid" id="previews"></div>
+</main>
+<template id="preview">
+    <article>
+        <div class="stage" aria-hidden="true">
+            <div class="lockup">
+                <div class="mark">
+                    <span class="flame"><span class="halo"></span><svg class="flame-shape" viewBox="0 0 100 52" preserveAspectRatio="none"><path class="flame-outer"/><path class="flame-inner" d="M11 37C16 28 31 33 44 24C50 21 54 16 57 12C58 20 55 25 51 28C64 28 72 23 82 18C71 34 56 35 42 40C30 44 16 47 11 37Z"/><path class="flame-hot" d="M14 37C20 32 30 35 40 30C44 28 47 26 50 23C47 31 40 36 31 39C24 42 16 41 14 37Z"/></svg><span class="sparks"><i></i><i></i><i></i></span></span>
+                    <img class="lynclave-logo lynclave-logo-on-dark" src="../../public/brand/lynclave-lynx.webp" alt="" width="256" height="256">
+                </div>
+                <span>Lynclave</span>
+            </div>
+        </div>
+        <div class="meta"><h2></h2><p></p><button type="button">Replay</button></div>
+    </article>
+</template>
+<script>
+    const options = [
+        ["soft", "A · Soft Ember", "A swept flame tip with a small curl and a pale core."],
+        ["split", "B · Twin Ember", "Two pointed flame tongues rise from one blue base."],
+        ["spark", "C · Ember Spark", "A tapered cyan flame with three fixed sparks."],
+        ["current", "Current intro", "The 2.6-second intro with the existing angular flame."],
+    ];
+    const outlines = {
+        soft: "M4 35C8 23 20 23 30 20C43 17 49 9 53 3C57 11 52 19 48 23C65 23 77 13 97 5C87 18 87 27 75 35C63 44 47 43 35 47C22 52 5 46 4 35Z",
+        split: "M3 39C8 25 24 29 37 17C41 13 45 8 46 2C53 9 53 16 48 23C60 24 76 10 96 4C88 12 89 23 74 32C82 32 91 28 98 27C87 40 71 39 57 44C39 50 10 54 3 39Z",
+        spark: "M5 37C9 27 23 27 34 20C42 16 44 10 46 6C51 13 48 17 46 22C64 20 75 8 90 3C82 14 82 23 68 31C78 32 86 26 93 23C88 35 73 42 57 43C36 45 13 53 5 37Z",
+    };
+    const grid = document.querySelector("#previews");
+    const replay = (cards) => {
+        for (const card of cards) card.classList.remove("playing");
+        void grid.offsetWidth;
+        for (const card of cards) card.classList.add("playing");
+    };
+    for (const [variant, title, description] of options) {
+        const card = document.querySelector("#preview").content.firstElementChild.cloneNode(true);
+        card.classList.add(variant);
+        card.querySelector("h2").textContent = title;
+        card.querySelector("p").textContent = description;
+        const button = card.querySelector("button");
+        button.setAttribute("aria-label", "Replay " + title);
+        button.addEventListener("click", () => replay([card]));
+        if (variant === "current") {
+            card.querySelector(".flame").outerHTML = '<span class="lynclave-breath"></span><span class="lynclave-breath lynclave-breath-inner"></span>';
+        }
+        if (outlines[variant]) card.querySelector(".flame-outer").setAttribute("d", outlines[variant]);
+        grid.append(card);
+    }
+    document.querySelector("#replay-all").addEventListener("click", () => replay(grid.children));
+</script>
+</body>
+</html>
