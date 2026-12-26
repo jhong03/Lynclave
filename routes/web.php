@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [DemoController::class, 'home'])->name('home')->block(10, 10);
 Route::get('/{section}', [DemoController::class, 'company'])
-    ->whereIn('section', ['services', 'products', 'contact'])
+    ->whereIn('section', ['services', 'products', 'education', 'contact'])
     ->name('company');
 Route::post('/preferences', function (Request $request) {
     $preferences = $request->validate(['locale' => 'nullable|in:en,ms,zh-Hans', 'theme' => 'nullable|in:light,dark,system']);

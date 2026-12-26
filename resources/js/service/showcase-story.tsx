@@ -253,10 +253,11 @@ export function ShowcaseStory({
                     </h1>
                     <p>{content.intro}</p>
                     <div className="showcase-story-actions">
-                        <a
-                            className="svc-button primary"
-                            href="#work-order-story"
-                        >
+                        <a className="svc-button primary" href="/contact">
+                            {companyCopy[locale].contact}
+                            <ArrowDown size={16} aria-hidden />
+                        </a>
+                        <a className="svc-button" href="#work-order-story">
                             {content.explore}
                             <ArrowDown size={16} aria-hidden />
                         </a>

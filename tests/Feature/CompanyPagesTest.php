@@ -14,7 +14,7 @@ final class CompanyPagesTest extends TestCase
 
         foreach (['demo', 'standard'] as $mode) {
             config(['service.mode' => $mode]);
-            foreach (['products', 'services', 'contact'] as $section) {
+            foreach (['products', 'services', 'education', 'contact'] as $section) {
                 $this->get('/'.$section)->assertOk()
                     ->assertInertia(fn ($page) => $page->component('service/company')
                         ->where('section', $section)

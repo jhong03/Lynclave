@@ -3,13 +3,14 @@ import { createElement, type ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import "./circuit-field.js";
 import { Brand, Preferences } from "./chrome";
+import { phase11Copy } from "./phase11-copy";
 import { companyCopy } from "./company-copy";
 import { useWords } from "./i18n";
 import { showcaseCopy } from "./showcase-copy";
 import "../../css/showcase.css";
 import "../../css/company.css";
 
-const sections = ["services", "products", "contact"] as const;
+const sections = ["services", "products", "education", "contact"] as const;
 type Section = (typeof sections)[number] | "home";
 export function CompanyFrame({
     children,
@@ -21,7 +22,11 @@ export function CompanyFrame({
     standardAvailable: boolean;
 }) {
     const { locale } = useWords();
-    const copy = companyCopy[locale];
+    const copy = {
+        ...companyCopy[locale],
+        education: phase11Copy[locale].education,
+        services: phase11Copy[locale].solutions,
+    };
     return (
         <div className="svc-public showcase">
             <Head
@@ -45,6 +50,11 @@ export function CompanyFrame({
                         <Link
                             key={id}
                             href={"/" + id}
+                            className={
+                                id === "contact"
+                                    ? "company-contact-button"
+                                    : undefined
+                            }
                             aria-current={id === section ? "page" : undefined}
                         >
                             {copy[id]}

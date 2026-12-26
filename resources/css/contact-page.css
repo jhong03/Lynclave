@@ -184,3 +184,45 @@
         width: 100%;
     }
 }
+
+.project-direct {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+}
+.project-direct a {
+    overflow-wrap: anywhere;
+}
+.project-progress {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    font-size: 0.78rem;
+}
+.project-progress li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--showcase-muted);
+    padding: 0.35rem 0.5rem;
+    border: 1px solid var(--showcase-border);
+    border-radius: 0.5rem;
+}
+.project-progress li[aria-current] {
+    color: var(--showcase-strong);
+    background: color-mix(in srgb, var(--showcase-accent) 15%, transparent);
+}
+.project-progress span {
+    font-variant-numeric: tabular-nums;
+}
+.project-editor h2 {
+    scroll-margin-top: 1rem;
+}
+.project-editor textarea {
+    white-space: pre-wrap;
+}
+.project-editor input:disabled {
+    opacity: 0.45;
+}

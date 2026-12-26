@@ -42,16 +42,21 @@ test("company sections, dedicated pages and consultation draft work without a de
     );
     await expect(cafeLink).toHaveCount(0);
     await nav.locator('[href="/contact"]').click();
+    await page.locator("#name").fill("Sample client");
+    await page.locator("#reply").fill("client@example.test");
+    await page.locator("#problem").fill("Combine the two booking sheets.");
+    for (let i = 0; i < 3; i++)
+        await page
+            .getByRole("button", { name: "Continue", exact: true })
+            .click();
     await page
-        .getByRole("textbox", { name: "What would you like to change?" })
-        .fill("Combine the two booking sheets.");
-    await page.getByRole("checkbox").check();
-    await page.getByRole("button", { name: "Review brief" }).click();
-    await expect(
-        page.getByText(/Combine the two booking sheets/),
-    ).toBeVisible();
-    await page.getByRole("button", { name: "Edit brief" }).click();
-    await expect(page.locator("textarea")).toHaveValue(
+        .getByRole("button", { name: "Review enquiry", exact: true })
+        .click();
+    await expect(page.locator(".project-editor textarea")).toHaveValue(
+        /Combine the two booking sheets/,
+    );
+    await page.getByRole("button", { name: "Edit answers" }).click();
+    await expect(page.locator("#problem")).toHaveValue(
         "Combine the two booking sheets.",
     );
 });

@@ -27,6 +27,12 @@ jobs:
           VITE_PUBLIC_EMAIL: ${{ vars.VITE_PUBLIC_EMAIL }}
           VITE_PUBLIC_WHATSAPP: ${{ vars.VITE_PUBLIC_WHATSAPP }}
           VITE_PUBLIC_MEETING_URL: ${{ vars.VITE_PUBLIC_MEETING_URL }}
+      - name: Install browser for public journey checks
+        run: npx playwright install --with-deps chromium
+      - name: Check enquiry, education and mobile navigation
+        run: npm run test:workers
+        env:
+          PLAYWRIGHT_CHANNEL: chromium
       - name: Check deployment credentials
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         shell: bash

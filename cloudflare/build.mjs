@@ -38,7 +38,7 @@ const animation =
     "\n" +
     read("resources/js/intro-home.js") +
     "})();</script>";
-for (const page of ["index", "services", "products", "contact"]) {
+for (const page of ["index", "services", "products", "education", "contact"]) {
     writeFileSync(
         dir + "/" + page + ".html",
         template.replace("<!--intro-->", () =>

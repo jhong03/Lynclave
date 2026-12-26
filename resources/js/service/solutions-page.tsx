@@ -15,6 +15,7 @@ import {
     Smartphone,
     Workflow,
 } from "lucide-react";
+import { phase11Copy } from "./phase11-copy";
 import type { Locale } from "./i18n";
 import "../../css/solutions-page.css";
 
@@ -308,6 +309,23 @@ export function SolutionsPage({ locale }: { locale: Locale }) {
                                 <li key={title}>
                                     <Icon size={23} aria-hidden />
                                     <h3>{title}</h3>
+                                    <span className="service-availability">
+                                        {
+                                            phase11Copy[locale].serviceLabels[
+                                                id === "customers" && i === 2
+                                                    ? 2
+                                                    : (id === "customers" &&
+                                                            i === 1) ||
+                                                        (id === "operations" &&
+                                                            (i === 1 ||
+                                                                i === 3)) ||
+                                                        (id === "systems" &&
+                                                            i === 0)
+                                                      ? 1
+                                                      : 0
+                                            ]
+                                        }
+                                    </span>
                                     <p>{example}</p>
                                 </li>
                             );
@@ -318,7 +336,7 @@ export function SolutionsPage({ locale }: { locale: Locale }) {
             <section className="solutions-pricing">
                 <div>
                     <h2>{copy.pricing}</h2>
-                    <p>{copy.scope}</p>
+                    <p>{phase11Copy[locale].scope}</p>
                 </div>
                 {contact}
             </section>

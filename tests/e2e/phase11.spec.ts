@@ -1,0 +1,136 @@
+import { expect, test } from "@playwright/test";
+test("project brief validates essentials, preserves answers and opens correct contact drafts", async ({
+    page,
+}) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/contact");
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await expect(
+        page.locator(".project-progress [aria-current]"),
+    ).toContainText("Your enquiry");
+    await page
+        .getByLabel("Name", { exact: false })
+        .first()
+        .fill("Sample client");
+    await page.locator("#reply").fill("client@example.test");
+    await page
+        .locator("#problem")
+        .fill("Replace our spreadsheets with a shared booking system.");
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await page.locator("#tools").fill("Spreadsheets");
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await page.locator("#type").selectOption("3");
+    await page
+        .locator("#essential")
+        .fill("Staff roles and appointment reminders");
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await page.getByLabel("Not sure yet", { exact: true }).uncheck();
+    await page
+        .getByLabel("Budget in RM (optional)", { exact: true })
+        .fill("5000");
+    await page
+        .getByRole("checkbox", { name: "I’d like a discovery call" })
+        .check();
+    await page
+        .getByRole("button", { name: "Review enquiry", exact: true })
+        .click();
+    const brief = page.locator(".project-editor textarea");
+    const original = await brief.inputValue();
+    expect(original).toContain("Staff roles");
+    expect(original).toContain("5000");
+    expect(original).toContain("Booking / operations");
+    await brief.fill(original + "\nAdditional client note");
+    const mail = page.getByRole("link", {
+        name: "Open email draft",
+        exact: true,
+    });
+    const url = new URL((await mail.getAttribute("href"))!);
+    expect(url.pathname).toBe("lynclavepg@gmail.com");
+    expect(url.searchParams.get("body")).toContain("Additional client note");
+    const wa = new URL(
+        (await page
+            .getByRole("link", { name: "Open WhatsApp draft", exact: true })
+            .getAttribute("href"))!,
+    );
+    expect(wa.pathname).toBe("/60164269621");
+    expect(wa.searchParams.get("text")).toContain("Sample client");
+    await page.getByRole("button", { name: "Edit answers" }).click();
+    await expect(page.locator("#name")).toHaveValue("Sample client");
+    await expect(page.locator("#problem")).toHaveValue(
+        "Replace our spreadsheets with a shared booking system.",
+    );
+});
+test("public routes, translated navigation and free education fit phones", async ({
+    page,
+}) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize({ width: 320, height: 790 });
+    await page.goto("/");
+    for (const [locale, education] of [
+        ["ms", "Pendidikan Percuma"],
+        ["zh-Hans", "免费教育"],
+        ["en", "Free Education"],
+    ]) {
+        await page
+            .locator(".company-header .svc-preferences select")
+            .first()
+            .selectOption(locale);
+        for (const path of [
+            "/education",
+            "/services",
+            "/products",
+            "/contact",
+            "/",
+        ]) {
+            await page
+                .locator(
+                    '.company-nav a[href="' + (path === "/" ? "" : path) + '"]',
+                )
+                .count()
+                .then(async (count) => {
+                    if (path === "/")
+                        await page
+                            .locator(".company-header .svc-brand")
+                            .click();
+                    else if (count)
+                        await page
+                            .locator('.company-nav a[href="' + path + '"]')
+                            .click();
+                    else await page.goto(path);
+                });
+            await expect(page.locator("html")).toHaveAttribute("lang", locale);
+            expect(
+                await page.evaluate(() => document.documentElement.scrollWidth),
+            ).toBe(320);
+            if (path === "/education") {
+                await expect(page.locator("h1")).toHaveText(education);
+                await expect(
+                    page.locator('a[href="https://omniscale.pages.dev/"]'),
+                ).toHaveCount(1);
+                await expect(
+                    page.locator(
+                        'a[href="https://solar-system-sim.jhong03.workers.dev/"]',
+                    ),
+                ).toHaveCount(1);
+                await expect(
+                    page.locator(".education-card video").first(),
+                ).toHaveJSProperty("duration", 36);
+            }
+        }
+    }
+});
+test("service availability and approved FAQ stay honest", async ({ page }) => {
+    await page.goto("/services");
+    await expect(
+        page.getByText("Reviewed case by case", { exact: true }),
+    ).toHaveCount(4);
+    await expect(
+        page.getByText("Future availability", { exact: true }),
+    ).toHaveCount(1);
+    await page.goto("/#faq");
+    await expect(page.locator("#faq details")).toHaveCount(11);
+    await page
+        .getByText("Who owns the completed software?", { exact: true })
+        .click();
+    await expect(page.locator("#faq")).toContainText("confirmed in writing");
+});

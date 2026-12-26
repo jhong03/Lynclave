@@ -611,3 +611,135 @@
         opacity: 1;
     }
 }
+
+.company-nav .company-contact-button {
+    background: var(--showcase-strong);
+    color: var(--panel);
+    padding: 0.35rem 0.8rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+}
+.project-floating {
+    position: fixed;
+    right: max(1rem, 3vw);
+    bottom: 1.1rem;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--showcase-strong);
+    color: var(--panel);
+    padding: 0.85rem 1rem;
+    border-radius: 3rem;
+    box-shadow: 0 3px 20px #0005;
+    font-weight: 650;
+}
+.company-footer {
+    padding-bottom: 6rem;
+}
+.education-page {
+    padding-block: 3rem;
+}
+.education-page h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 650;
+}
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+.education-card {
+    --console-ink: #e9f7fa;
+    --console-muted: #b1c6d0;
+    --console-cyan: #74e0f2;
+    --console-line: #30475a;
+    background: #0e1926;
+    border: 1px solid #30475a;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+.education-card .showcase-player {
+    display: block;
+}
+.education-card .showcase-stages {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+    border: 0;
+    gap: 0.4rem;
+    margin-top: 1rem;
+}
+.education-card .showcase-stages::before {
+    display: none;
+}
+.education-card .showcase-stages button {
+    font-size: 0.85rem;
+    padding: 0.55rem;
+    min-height: 2.75rem;
+}
+.education-card .showcase-stages button::before {
+    display: none;
+}
+.education-note {
+    margin-block: 1.5rem;
+    color: var(--showcase-muted);
+}
+.service-availability {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--showcase-strong);
+    margin-bottom: 0.5rem;
+}
+@media (max-width: 1000px) {
+    .education-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 480px) {
+    .company-nav {
+        justify-content: flex-start;
+        gap: 0.15rem 0.7rem;
+    }
+    .project-floating {
+        padding: 0.65rem 0.9rem;
+        font-size: 0.85rem;
+    }
+}
+
+.showcase .company-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    backdrop-filter: blur(12px);
+}
+.showcase .company-contact-button {
+    text-shadow: none;
+}
+.showcase
+    :is(
+        #workflows,
+        #tools,
+        #services,
+        #about,
+        #faq,
+        #process,
+        #work-order-story
+    ) {
+    scroll-margin-top: 6rem;
+}
+@media (max-width: 900px) {
+    .showcase
+        :is(
+            #workflows,
+            #tools,
+            #services,
+            #about,
+            #faq,
+            #process,
+            #work-order-story
+        ) {
+        scroll-margin-top: 15rem;
+    }
+}

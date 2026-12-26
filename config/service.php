@@ -4,8 +4,8 @@ return [
     'mode' => env('SERVICE_MODE', 'standard'),
     'tagline' => env('SERVICE_TAGLINE'),
     'contact' => [
-        'email' => env('LYNCLAVE_PUBLIC_EMAIL'),
-        'whatsapp' => env('LYNCLAVE_PUBLIC_WHATSAPP'),
+        'email' => env('LYNCLAVE_PUBLIC_EMAIL', 'lynclavepg@gmail.com'),
+        'whatsapp' => env('LYNCLAVE_PUBLIC_WHATSAPP', '60164269621'),
         'meeting' => env('LYNCLAVE_PUBLIC_MEETING_URL'),
     ],
     'pdf_browser' => env('SERVICE_PDF_BROWSER'),

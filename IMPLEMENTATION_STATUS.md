@@ -56,3 +56,5 @@ Reproduce with `node scripts/measure-demo.mjs` against a local demo instance.
 - Extend native-language coverage to framework authentication, account settings, and validation resources. Complete tablet and landscape review, native-language review, accessibility audits, and the remaining end-to-end and failure-injection scenarios.
 - Measure concurrent quota enforcement and resource consumption under a controlled multi-worker load. Add deployment-grade observability, provider cost estimates, monitoring, and queue cleanup and recovery verification.
 - Complete hosted-environment isolation and the public deployment release gate in the directive. Public hosting and use of the provisional brand still require explicit approval.
+
+Phase 11 public site improvements add a dedicated Free Education page, a prominent Start a Project action, approved business contact channels, a trilingual scope questionnaire, draft handoff to email/WhatsApp, service availability labels and the approved FAQ. Monthly maintenance coverage and commercial terms remain subject to proposal agreement.

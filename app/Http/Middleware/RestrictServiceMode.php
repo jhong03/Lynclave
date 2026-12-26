@@ -14,7 +14,7 @@ final class RestrictServiceMode
         abort_unless(in_array($mode, ['demo', 'standard'], true), 503);
 
         if ($mode === 'demo') {
-            abort_unless($request->is('/', 'services', 'products', 'contact', 'up', 'preferences', 'demo', 'demo/*'), 404);
+            abort_unless($request->is('/', 'services', 'products', 'education', 'contact', 'up', 'preferences', 'demo', 'demo/*'), 404);
         } else {
             abort_if($request->is('demo', 'demo/*'), 404);
         }

@@ -49,7 +49,7 @@ const scienceSceneStarts = {
     omniscale: [0, 5, 10, 15, 20, 28, 36, 44],
 };
 
-function ShowcasePlayer({
+export function ShowcasePlayer({
     story,
     project,
     locale,

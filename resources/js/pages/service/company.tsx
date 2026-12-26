@@ -1,3 +1,4 @@
+import { EducationPage } from "@/service/education-page";
 import { ContactPage, type ContactChannels } from "@/service/contact-page";
 import { ProductsPage } from "@/service/showcase-tools";
 import { SolutionsPage } from "@/service/solutions-page";
@@ -6,7 +7,7 @@ import { useWords } from "@/service/i18n";
 
 type Props = { standardAvailable: boolean } & (
     | { section: "contact"; channels: ContactChannels }
-    | { section: "services" | "products"; channels: null }
+    | { section: "services" | "products" | "education"; channels: null }
 );
 
 export default function Company(props: Props) {
@@ -20,6 +21,8 @@ export default function Company(props: Props) {
                 <SolutionsPage locale={locale} />
             ) : props.section === "products" ? (
                 <ProductsPage locale={locale} />
+            ) : props.section === "education" ? (
+                <EducationPage locale={locale} />
             ) : (
                 <ContactPage locale={locale} channels={props.channels ?? {}} />
             )}

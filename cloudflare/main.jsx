@@ -13,8 +13,8 @@ const query = new URLSearchParams(location.search);
 const industry = query.get("industry");
 const section = location.pathname.split("/")[1].replace(/\.html$/, "");
 const channels = {
-    email: import.meta.env.VITE_PUBLIC_EMAIL,
-    whatsapp: import.meta.env.VITE_PUBLIC_WHATSAPP,
+    email: import.meta.env.VITE_PUBLIC_EMAIL || "lynclavepg@gmail.com",
+    whatsapp: import.meta.env.VITE_PUBLIC_WHATSAPP || "60164269621",
     meeting: import.meta.env.VITE_PUBLIC_MEETING_URL,
 };
 createRoot(document.getElementById("app")).render(

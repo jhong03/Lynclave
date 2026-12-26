@@ -1,5 +1,6 @@
 import { Link } from "@inertiajs/react";
 import { ArrowUpRight, Plus } from "lucide-react";
+import { phase11Faq } from "./phase11-faq";
 import { companyCopy } from "./company-copy";
 import type { Locale } from "./i18n";
 
@@ -40,7 +41,7 @@ export function CompanyStory({ locale }: { locale: Locale }) {
             >
                 <h2 id="faq-title">{t.faq}</h2>
                 <div>
-                    {t.questions.map(([question, answer]) => (
+                    {phase11Faq[locale].map(([question, answer]) => (
                         <details key={question}>
                             <summary>
                                 {question}
