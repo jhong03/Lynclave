@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@inertiajs/react";
-import { ShowcasePlayer } from "@/pages/welcome";
+import { ShowcasePlayer } from "./showcase-player";
 import type { Locale } from "./i18n";
 import type { EducationProject } from "./showcase-copy";
 import { phase11Copy } from "./phase11-copy";
