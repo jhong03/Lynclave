@@ -266,6 +266,18 @@ function ShowcasePlayer({
                     </small>
                 </div>
             )}
+            {education && project === "omniscale" && (
+                <div className="orrery-links">
+                    <a
+                        href="https://omniscale.pages.dev/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        {copy.education.openOmni}
+                        <ArrowUpRight aria-hidden size={16} />
+                    </a>
+                </div>
+            )}
         </div>
     );
 }

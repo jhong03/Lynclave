@@ -38,6 +38,7 @@ type ShowcaseCopy = {
         switcher: string;
         chapters: string;
         open: string;
+        openOmni: string;
         credits: string;
         omniscale: Pick<StoryCopy, "title" | "scenes">;
     };
@@ -55,6 +56,7 @@ export const showcaseCopy: Record<Locale, ShowcaseCopy> = {
             switcher: "Education projects",
             chapters: "Explore by topic",
             open: "Open Orrery for free",
+            openOmni: "Explore OmniScale for free",
             credits: "Planet and sky textures adapted from",
             omniscale: {
                 title: "OmniScale · From atoms to the Milky Way",
@@ -318,6 +320,7 @@ export const showcaseCopy: Record<Locale, ShowcaseCopy> = {
             switcher: "Projek pendidikan",
             chapters: "Terokai mengikut topik",
             open: "Buka Orrery secara percuma",
+            openOmni: "Terokai OmniScale secara percuma",
             credits: "Tekstur planet dan langit diadaptasi daripada",
             omniscale: {
                 title: "OmniScale · Daripada atom hingga ke Bima Sakti",
@@ -581,6 +584,7 @@ export const showcaseCopy: Record<Locale, ShowcaseCopy> = {
             switcher: "教育项目",
             chapters: "按主题探索",
             open: "免费打开 Orrery",
+            openOmni: "免费探索 OmniScale",
             credits: "行星和星空纹理改编自",
             omniscale: {
                 title: "OmniScale · 从原子到银河系",

@@ -452,6 +452,15 @@ test("Orrery and OmniScale are free education projects separate from products", 
         );
         await expect(clip).toHaveJSProperty("loop", true);
         await expect(link).toHaveCount(project === "Orrery" ? 1 : 0);
+        const freeApp = player.getByRole("link", {
+            name: "Explore OmniScale for free",
+        });
+        await expect(freeApp).toHaveCount(project === "OmniScale" ? 1 : 0);
+        if (project === "OmniScale")
+            await expect(freeApp).toHaveAttribute(
+                "href",
+                "https://omniscale.pages.dev/",
+            );
         await player.locator(".showcase-stages button").last().click();
         await expect
             .poll(() => clip.evaluate((v) => v.currentTime))
