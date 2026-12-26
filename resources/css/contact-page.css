@@ -218,7 +218,12 @@
     font-variant-numeric: tabular-nums;
 }
 .project-editor h2 {
-    scroll-margin-top: 1rem;
+    scroll-margin-top: 6rem;
+}
+@media (max-width: 900px) {
+    .project-editor h2 {
+        scroll-margin-top: 15rem;
+    }
 }
 .project-editor textarea {
     white-space: pre-wrap;
