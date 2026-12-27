@@ -21,6 +21,8 @@ for (const path of ["/", "/services", "/products", "/education", "/contact"]) {
             });
         });
         await page.goto(path);
+        await expect(page.locator("#lynclave-intro")).toHaveCount(0);
+        await page.reload();
         for (let round = 0; round < 2; round++) {
             await page.waitForFunction(() => {
                 const s = (
@@ -50,6 +52,8 @@ test("slow logo loading still shows the intro and trace", async ({ page }) => {
         await route.continue();
     });
     await page.goto("/contact");
+    await expect(page.locator("#lynclave-intro")).toHaveCount(0);
+    await page.reload();
     await expect(page.locator("#lynclave-intro")).toBeVisible();
     await expect(page.locator(".motion-veil")).toHaveCount(1, {
         timeout: 6000,
@@ -57,4 +61,26 @@ test("slow logo loading still shows the intro and trace", async ({ page }) => {
     await expect(page.locator("#lynclave-intro")).toHaveCount(0, {
         timeout: 6000,
     });
+});
+
+test("navigation, history and tab selection do not replay the intro", async ({
+    page,
+    context,
+}) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+    for (const path of ["/services", "/products", "/education", "/contact"]) {
+        await page.locator('.company-nav a[href="' + path + '"]').click();
+        await expect(page.locator("#lynclave-intro")).toHaveCount(0);
+        await expect(page.locator(".motion-veil")).toHaveCount(0);
+    }
+    await page.goBack();
+    await expect(page.locator("#lynclave-intro")).toHaveCount(0);
+    await page.goForward();
+    await expect(page.locator("#lynclave-intro")).toHaveCount(0);
+    const other = await context.newPage();
+    await other.goto("about:blank");
+    await page.bringToFront();
+    await expect(page.locator("#lynclave-intro")).toHaveCount(0);
+    await other.close();
 });

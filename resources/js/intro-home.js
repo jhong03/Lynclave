@@ -12,6 +12,11 @@
     }
 
     const intro = document.getElementById("lynclave-intro");
+    // Page navigation, history traversal and tab selection must not replay it.
+    if (performance.getEntriesByType("navigation")[0]?.type !== "reload") {
+        intro?.remove();
+        return;
+    }
     const logo = intro.querySelector("img");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const listeners = new AbortController();
