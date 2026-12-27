@@ -190,9 +190,50 @@ test("contact action stays readable and sizing fits both themes", async ({
             ).toBe(width);
             expect(
                 await page
-                    .locator(".solutions-intro h1")
+                    .locator(".solutions-intro .solutions-title")
                     .evaluate((e) => parseFloat(getComputedStyle(e).fontSize)),
             ).toBeLessThanOrEqual(56);
         }
     }
+});
+
+test("Solutions preserves the scroll story, demos and service catalogue", async ({
+    page,
+}) => {
+    await page.setViewportSize({ width: 1360, height: 850 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/services");
+    await expect(page.locator("#lynclave-intro")).toHaveCount(0, {
+        timeout: 6000,
+    });
+    const video = page.locator(".showcase-story-monitor video");
+    const nodes = page.locator(".showcase-story-nodes a");
+    await nodes.nth(1).click();
+    await expect
+        .poll(() => video.evaluate((v) => v.currentTime))
+        .toBeCloseTo(5, 0);
+    await page.mouse.wheel(0, 510);
+    await expect
+        .poll(() => video.evaluate((v) => v.currentTime))
+        .toBeGreaterThan(5.5);
+    const forward = await video.evaluate((v) => v.currentTime);
+    await page.mouse.wheel(0, -255);
+    await expect
+        .poll(() => video.evaluate((v) => v.currentTime))
+        .toBeLessThan(forward - 0.2);
+    await expect(video).toHaveJSProperty("paused", true);
+    await page.locator(".showcase-selector button[value=cafe]").click();
+    await expect(page.locator(".showcase-player video")).toHaveAttribute(
+        "poster",
+        "/media/showcase/cafe-poster.webp",
+    );
+    await expect(page.locator(".showcase-player video")).toHaveJSProperty(
+        "duration",
+        20,
+    );
+    await expect(page.locator(".showcase-service-slot")).toHaveCount(6);
+    await expect(
+        page.locator("#solution-catalog .solutions-group h3"),
+    ).toHaveCount(12);
+    await expect(page.locator("#process .company-process li")).toHaveCount(4);
 });

@@ -263,7 +263,14 @@ const translations: Record<Locale, SolutionsCopy> = {
     },
 };
 
-export function SolutionsPage({ locale }: { locale: Locale }) {
+export function SolutionsPage({
+    locale,
+    embedded = false,
+}: {
+    locale: Locale;
+    embedded?: boolean;
+}) {
+    const Heading = embedded ? "h2" : "h1";
     const copy = translations[locale];
     const contact = (
         <Link href="/contact" className="svc-button primary">
@@ -277,7 +284,7 @@ export function SolutionsPage({ locale }: { locale: Locale }) {
             <header className="solutions-intro">
                 <div>
                     <span className="solutions-label">Lynclave Solutions</span>
-                    <h1>{copy.title}</h1>
+                    <Heading className="solutions-title">{copy.title}</Heading>
                     <p>{copy.intro}</p>
                     {contact}
                 </div>
