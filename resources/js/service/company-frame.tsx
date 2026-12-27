@@ -1,5 +1,5 @@
 import { Head, Link } from "@inertiajs/react";
-import { createElement, type ReactNode } from "react";
+import { createElement, useEffect, type ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import "./circuit-field.js";
 import { Brand, Preferences } from "./chrome";
@@ -22,6 +22,22 @@ export function CompanyFrame({
     standardAvailable: boolean;
 }) {
     const { locale } = useWords();
+    useEffect(() => {
+        let active = true;
+        const logo = document.querySelector<HTMLImageElement>(
+            ".company-header .svc-brand img",
+        );
+        void Promise.all([
+            document.fonts.ready,
+            logo?.decode().catch(() => {}),
+        ]).then(() => {
+            if (active)
+                document.dispatchEvent(new Event("lynclave:showcase-ready"));
+        });
+        return () => {
+            active = false;
+        };
+    }, []);
     const copy = {
         ...companyCopy[locale],
         education: phase11Copy[locale].education,

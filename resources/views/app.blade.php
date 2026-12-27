@@ -43,7 +43,7 @@
         </x-inertia::head>
     </head>
     <body class="font-sans antialiased">
-        @if (request()->routeIs('home'))
+        @if (request()->routeIs('home', 'company'))
             @include('partials.brand-intro')
         @endif
         <x-inertia::app />

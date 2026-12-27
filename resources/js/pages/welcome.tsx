@@ -85,8 +85,6 @@ export default function Welcome({
     }
 
     useEffect(() => {
-        document.dispatchEvent(new Event("lynclave:showcase-ready"));
-
         const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
         function updateMotion() {
             setPlaying(!motion.matches);

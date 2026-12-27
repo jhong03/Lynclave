@@ -16,7 +16,6 @@
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const listeners = new AbortController();
     const options = { signal: listeners.signal };
-    const startBy = performance.now() + 500;
     const duration = 3000;
     const fillTime = 280;
     let shownAt, timer, frame, motion;
@@ -40,7 +39,6 @@
         const box = target?.getBoundingClientRect();
         // A direct link or a visitor scrolling during load can hide the header.
         if (
-            document.querySelector(".showcase-story-hero") &&
             target?.naturalWidth &&
             box.width &&
             box.top >= 0 &&
@@ -104,11 +102,7 @@
     }
 
     function show() {
-        if (
-            reduced.matches ||
-            performance.now() > startBy ||
-            !logo.naturalWidth
-        ) {
+        if (reduced.matches || !logo.naturalWidth) {
             dismiss();
             return;
         }

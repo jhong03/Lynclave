@@ -12,6 +12,7 @@ try {
             "node_modules/@playwright/test/cli.js",
             "test",
             "phase11.spec.ts",
+            "intro-refresh.spec.ts",
             "--output=.local/phase11-e2e",
         ],
         {

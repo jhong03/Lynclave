@@ -41,8 +41,6 @@ const animation =
 for (const page of ["index", "services", "products", "education", "contact"]) {
     writeFileSync(
         dir + "/" + page + ".html",
-        template.replace("<!--intro-->", () =>
-            page === "index" ? intro + animation : "",
-        ),
+        template.replace("<!--intro-->", () => intro + animation),
     );
 }

@@ -52,7 +52,9 @@ function createIntroMotion(intro, brand) {
     const label = mark.nextElementSibling;
     const bar = label.nextElementSibling;
     const hero = document.querySelector(".showcase-story-hero");
-    const copy = hero.querySelector(".identity-copy");
+    const copy =
+        hero?.querySelector(".identity-copy") ||
+        document.querySelector(".showcase-main");
     let route;
     function newRoute() {
         route = chooseTrace();
