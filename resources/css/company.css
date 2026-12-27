@@ -729,11 +729,51 @@
 }
 
 .showcase .company-header {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: clamp(1rem, 2vw, 3rem);
+    display: grid;
+    grid-template-columns: minmax(10rem, 1fr) auto minmax(14rem, 1fr);
+    gap: 0.65rem 1.5rem;
     position: sticky;
     top: 0;
     z-index: 30;
     background: color-mix(in srgb, var(--paper) 94%, transparent);
     backdrop-filter: blur(12px);
+}
+.company-header .company-nav {
+    justify-self: center;
+}
+.company-header .svc-preferences {
+    justify-self: end;
+}
+@media (max-width: 1100px) {
+    .showcase .company-header {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .company-header .company-nav {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        width: 100%;
+        justify-content: center;
+        gap: 0.5rem 1.5rem;
+    }
+}
+@media (max-width: 510px) {
+    .showcase .company-header {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.6rem;
+    }
+    .company-header .svc-preferences {
+        grid-row: 2;
+        justify-self: stretch;
+    }
+    .company-header .company-nav {
+        grid-row: 3;
+        gap: 0.25rem 0.8rem;
+        justify-content: flex-start;
+    }
 }
 .showcase .company-contact-button {
     text-shadow: none;

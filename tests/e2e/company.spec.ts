@@ -169,8 +169,17 @@ test("wide layouts use both sides of the viewport and keep demo controls in view
         for (const section of await sections.all()) {
             const bounds = await section.boundingBox();
             expect(bounds!.width).toBeGreaterThan(width * 0.9);
-            expect(bounds!.x).toBeGreaterThan(0);
-            expect(bounds!.x + bounds!.width).toBeLessThan(width);
+            if (
+                await section.evaluate((el) =>
+                    el.classList.contains("company-header"),
+                )
+            ) {
+                expect(bounds!.x).toBe(0);
+                expect(bounds!.width).toBe(width);
+            } else {
+                expect(bounds!.x).toBeGreaterThan(0);
+                expect(bounds!.x + bounds!.width).toBeLessThan(width);
+            }
         }
         await page
             .locator("#workflows")

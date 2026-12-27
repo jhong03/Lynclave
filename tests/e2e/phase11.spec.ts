@@ -143,8 +143,20 @@ test("contact action stays readable and sizing fits both themes", async ({
     const contact = page.locator(".company-contact-button");
     for (const colorScheme of ["dark", "light"] as const) {
         await page.emulateMedia({ colorScheme });
-        for (const width of [1920, 1366, 768, 390, 320]) {
+        for (const width of [2560, 1920, 1366, 1100, 768, 390, 320]) {
             await page.setViewportSize({ width, height: 900 });
+            const header = (await page
+                .locator(".company-header")
+                .boundingBox())!;
+            expect(header.x).toBe(0);
+            expect(header.width).toBe(width);
+            for (const control of await page
+                .locator(".company-header a, .company-header select")
+                .all()) {
+                const bounds = (await control.boundingBox())!;
+                expect(bounds.x).toBeGreaterThanOrEqual(0);
+                expect(bounds.x + bounds.width).toBeLessThanOrEqual(width);
+            }
             for (const state of ["normal", "hover", "focus"]) {
                 if (state === "normal") await page.mouse.move(0, 899);
                 if (state === "hover") await contact.hover();

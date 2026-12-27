@@ -41,7 +41,6 @@
         var(--paper);
 }
 
-.showcase .company-header,
 .showcase-main,
 .showcase-footer {
     width: calc(100% - 2 * var(--page-gutter));
