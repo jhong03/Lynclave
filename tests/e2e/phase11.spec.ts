@@ -134,3 +134,53 @@ test("service availability and approved FAQ stay honest", async ({ page }) => {
         .click();
     await expect(page.locator("#faq")).toContainText("confirmed in writing");
 });
+
+test("contact action stays readable and sizing fits both themes", async ({
+    page,
+}) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/services");
+    const contact = page.locator(".company-contact-button");
+    for (const colorScheme of ["dark", "light"] as const) {
+        await page.emulateMedia({ colorScheme });
+        for (const width of [1920, 1366, 768, 390, 320]) {
+            await page.setViewportSize({ width, height: 900 });
+            for (const state of ["normal", "hover", "focus"]) {
+                if (state === "normal") await page.mouse.move(0, 899);
+                if (state === "hover") await contact.hover();
+                if (state === "focus") await contact.focus();
+                const ratio = await contact.evaluate((e) => {
+                    const s = getComputedStyle(e);
+                    const light = (color: string) => {
+                        const v = color
+                            .match(/[\d.]+/g)!
+                            .slice(0, 3)
+                            .map(Number)
+                            .map((x) => {
+                                x /= 255;
+                                return x <= 0.04045
+                                    ? x / 12.92
+                                    : ((x + 0.055) / 1.055) ** 2.4;
+                            });
+                        return v[0] * 0.2126 + v[1] * 0.7152 + v[2] * 0.0722;
+                    };
+                    const a = light(s.color),
+                        b = light(s.backgroundColor);
+                    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+                });
+                expect(ratio).toBeGreaterThanOrEqual(4.5);
+            }
+            expect(
+                (await contact.boundingBox())!.height,
+            ).toBeGreaterThanOrEqual(44);
+            expect(
+                await page.evaluate(() => document.documentElement.scrollWidth),
+            ).toBe(width);
+            expect(
+                await page
+                    .locator(".solutions-intro h1")
+                    .evaluate((e) => parseFloat(getComputedStyle(e).fontSize)),
+            ).toBeLessThanOrEqual(56);
+        }
+    }
+});

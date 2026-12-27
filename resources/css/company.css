@@ -612,12 +612,33 @@
     }
 }
 
-.company-nav .company-contact-button {
-    background: var(--showcase-strong);
-    color: var(--panel);
-    padding: 0.35rem 0.8rem;
+.company-nav a.company-contact-button,
+.company-nav
+    a.company-contact-button:is(:hover, :focus-visible, [aria-current]) {
+    background: #a3edfc;
+    color: #102b36;
+    border: 1px solid #237b93;
+    padding: 0.65rem 1rem;
+    min-height: 2.75rem;
+    font-weight: 650;
     border-radius: 0.5rem;
     text-decoration: none;
+    text-shadow: none;
+    white-space: nowrap;
+}
+.company-nav a.company-contact-button:is(:hover, :focus-visible) {
+    background: #cbf6ff;
+    outline: 2px solid #237b93;
+    outline-offset: 3px;
+}
+.company-header .company-nav {
+    text-shadow: none;
+}
+.company-header .svc-preferences {
+    flex-shrink: 0;
+}
+.company-header .svc-brand {
+    flex-shrink: 0;
 }
 .project-floating {
     position: fixed;

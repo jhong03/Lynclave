@@ -20,7 +20,7 @@
 
 .solutions-intro {
     align-items: center;
-    grid-template-columns: minmax(0, 1.45fr) minmax(18rem, 1fr);
+    grid-template-columns: minmax(0, 1.3fr) minmax(18rem, 1fr);
 }
 
 .solutions-label,
@@ -35,7 +35,9 @@
 }
 
 .solutions-intro h1 {
-    font-size: clamp(2.3rem, 5.25vw, 4.5rem);
+    font-size: clamp(2rem, 3.6vw, 3.5rem);
+    line-height: 1.1;
+    max-width: 21ch;
     margin-block: 0.85rem 1.15rem;
     text-wrap: balance;
 }
@@ -63,7 +65,7 @@
     grid-template-columns: auto 1fr auto;
     align-items: center;
     gap: 1rem;
-    padding-block: 1.4rem;
+    padding-block: 1.05rem;
     font-size: clamp(1rem, 1.5vw, 1.15rem);
     font-weight: 600;
 }
@@ -88,13 +90,13 @@
 
 .solutions-group {
     border-top: 1px solid var(--showcase-border);
-    grid-template-columns: 1fr 2.5fr;
-    scroll-margin-top: 4rem;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 2.5fr);
+    scroll-margin-top: 6rem;
 }
 
 .solutions-page h2 {
     font:
-        650 clamp(1.6rem, 3vw, 2.4rem)/1.12 "Space Grotesk Variable",
+        650 clamp(1.5rem, 2.2vw, 2rem)/1.2 "Space Grotesk Variable",
         "Microsoft YaHei",
         sans-serif;
     letter-spacing: -0.035em;
@@ -135,14 +137,45 @@
 }
 
 .solutions-group h3 {
-    font-size: clamp(1.12rem, 1.14vw, 1.42rem);
+    font-size: clamp(1.05rem, 1.1vw, 1.25rem);
     font-weight: 650;
     line-height: 1.28;
     margin-block: 0.8rem 0.4rem;
 }
 
 .solutions-group p {
-    font-size: clamp(0.93rem, 0.92vw, 1.15rem);
+    font-size: clamp(0.95rem, 0.92vw, 1.075rem);
+}
+.solutions-intro > div {
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    border-radius: 1rem;
+    padding: clamp(1rem, 2vw, 2rem);
+}
+.solutions-page .svc-button.primary {
+    background: #a3edfc;
+    color: #102b36;
+    border-color: #a3edfc;
+    text-shadow: none;
+    min-height: 2.75rem;
+}
+.solutions-page .svc-button.primary:is(:hover, :focus-visible) {
+    background: #cbf6ff;
+    color: #102b36;
+    outline: 2px solid #237b93;
+    outline-offset: 3px;
+}
+.solutions-group li {
+    background: var(--panel);
+}
+.solutions-page .service-availability {
+    line-height: 1.5;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+@media (max-width: 900px) {
+    .solutions-group {
+        scroll-margin-top: 15rem;
+    }
 }
 
 .solutions-pricing {
