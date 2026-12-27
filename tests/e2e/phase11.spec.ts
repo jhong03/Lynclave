@@ -215,7 +215,7 @@ test("Solutions preserves the scroll story, demos and service catalogue", async 
     await page.mouse.wheel(0, 510);
     await expect
         .poll(() => video.evaluate((v) => v.currentTime))
-        .toBeGreaterThan(5.5);
+        .toBeCloseTo(6, 1);
     const forward = await video.evaluate((v) => v.currentTime);
     await page.mouse.wheel(0, -255);
     await expect
